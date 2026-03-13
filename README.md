@@ -7,16 +7,30 @@ A production-ready full-stack web application for managing student records, buil
 ## Screenshots
 
 ### Login Page
-![Login](screenshots/login.png)
-The login page allows users to authenticate with their email and password. New users can register using the registration link.
+![Login Page](screenshots/Login-page/Screenshot%202026-03-12%20190952.png)
+
+The login page allows users to authenticate with their email and password.
+
+---
+
+### Register Page
+![Register Page](screenshots/Register-page/Screenshot%202026-03-12%20191014.png)
+
+New users can register for an account by providing their email and password.
+
+---
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
-The admin dashboard displays all students in a paginated table. Administrators can add, edit, and delete student records.
+![Admin Dashboard](screenshots/Admin-dashboard/Screenshot%202026-03-12%20191050.png)
+
+The admin dashboard displays all students in a paginated table.
+
+---
 
 ### Student Dashboard
-![Student Dashboard](screenshots/student-dashboard.png)
-The student dashboard shows the student's profile. Students can view and update their personal information.
+![Student Dashboard](screenshots/Student-dashboard/Screenshot%202026-03-12%20191143.png)
+
+Students can view and update their personal information.
 
 ---
 
