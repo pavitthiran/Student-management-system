@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="container">
+        <div class="login-box">
+            <h1>Student Management System</h1>
+            <h2>Login</h2>
+            <form id="login-form" onsubmit="handleLogin(event)" autocomplete="off">
+                <div class="form-group">
+                    <label for="username">Email</label>
+                    <input type="email" id="username" name="email" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" required>
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary">Login</button>
+                <p id="login-error" class="error"></p>
+            </form>
+            <div class="register-link">
+                <p>New student? <a href="#" id="show-register" onclick="showRegisterPage()">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page (Students Only) -->
+    <div id="register-page" class="container hidden">
+        <div class="login-box">
+            <h1>Student Management System</h1>
+            <h2>Student Registration</h2>
+            <form id="register-form" onsubmit="handleRegister(event)" autocomplete="off">
+                <div class="form-group">
+                    <label for="reg-username">Email</label>
+                    <input type="email" id="reg-username" name="email" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm-password">Re-enter Password</label>
+                    <input type="password" id="reg-confirm-password" name="confirmPassword" autocomplete="new-password" required>
+                </div>
+                <button type="submit" id="register-btn" class="btn btn-primary">Register</button>
+                <p id="register-error" class="error"></p>
+            </form>
+            <div class="register-link">
+                <p>Already have an account? <a href="#" id="show-login" onclick="showLoginPage()">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="container hidden">
+        <header>
+            <h1>Student Management System - Admin Dashboard</h1>
+            <div class="user-info">
+                <span id="admin-username"></span>
+                <button id="logout-btn" class="btn btn-secondary" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <section class="student-form-section">
+                <h2>Add New Student</h2>
+                <form id="student-form" autocomplete="off">
+                    <input type="hidden" id="student-id">
+                    <div class="form-group">
+                        <label for="student-id-input">Student ID</label>
+                        <input type="text" id="student-id-input" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course</label>
+                        <input type="text" id="course" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="add-student-btn">Add Student</button>
+                    <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Cancel</button>
+                </form>
+            </section>
+            
+            <section class="student-list-section">
+                <h2>All Students</h2>
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body">
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="container hidden">
+        <header>
+            <h1>Student Management System - Student Dashboard</h1>
+            <div class="user-info">
+                <span id="student-username"></span>
+                <button id="student-logout-btn" class="btn btn-secondary" onclick="handleLogout()">Logout</button>
+            </div>
+        </header>
+        
+        <div class="dashboard-content">
+            <section class="profile-section">
+                <h2>My Profile</h2>
+                <div id="profile-info">
+                    <p><strong>Student ID:</strong> <span id="profile-student-id"></span></p>
+                    <p><strong>Name:</strong> <span id="profile-name"></span></p>
+                    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                    <p><strong>Course:</strong> <span id="profile-course"></span></p>
+                    <p><strong>Phone:</strong> <span id="profile-phone"></span></p>
+                </div>
+            </section>
+            
+            <section class="edit-profile-section">
+                <h2>Update My Profile</h2>
+                <form id="profile-form" onsubmit="handleProfileUpdate(event)" autocomplete="off">
+                    <div class="form-group">
+                        <label for="profile-name-input">Full Name</label>
+                        <input type="text" id="profile-name-input" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-email-input">Email</label>
+                        <input type="email" id="profile-email-input" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-course-input">Course</label>
+                        <input type="text" id="profile-course-input" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-phone-input">Phone Number</label>
+                        <input type="text" id="profile-phone-input" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="update-profile-btn">Update Profile</button>
+                    <p id="profile-message" class="success"></p>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
